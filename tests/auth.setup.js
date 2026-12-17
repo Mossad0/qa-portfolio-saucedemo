@@ -15,8 +15,9 @@ test('log in as standard_user and save the session', async ({ page }) => {
   await loginPage.open();
   await loginPage.login(USERS.standard.username, USERS.standard.password);
 
-  await new InventoryPage(page).expectLoaded();
+  const inventoryPage = new InventoryPage(page);
+  await inventoryPage.expectLoaded();
+  await expect(inventoryPage.items).toHaveCount(6);
 
   await page.context().storageState({ path: STORAGE_STATE });
-  await expect(page.getByTestId('inventory-item')).toHaveCount(6);
 });
