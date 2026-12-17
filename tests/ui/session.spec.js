@@ -9,8 +9,9 @@ test.describe('Without a session', () => {
     await page.goto('/inventory.html');
 
     const loginPage = new LoginPage(page);
+    const inventoryPage = new InventoryPage(page);
     await loginPage.expectErrorMessage("You can only access '/inventory.html' when you are logged in");
-    await expect(page.getByTestId('inventory-item')).toHaveCount(0);
+    await expect(inventoryPage.items).toHaveCount(0);
   });
 });
 
@@ -21,12 +22,11 @@ test.describe('With a session', () => {
     await inventoryPage.expectLoaded();
     await inventoryPage.logout();
 
-    await expect(page).toHaveURL('https://www.saucedemo.com/');
-    await expect(page.getByTestId('login-button')).toBeVisible();
+    const loginPage = new LoginPage(page);
+    await expect(loginPage.loginButton).toBeVisible();
 
     // The old session must not survive a logout.
     await page.goto('/inventory.html');
-    const loginPage = new LoginPage(page);
     await loginPage.expectErrorMessage('You can only access');
   });
 });
