@@ -26,7 +26,7 @@ restful-booker.herokuapp.com is a demo booking API with token authentication and
 
 ## How it runs
 
-Three Playwright projects: `ui-setup` logs in once and saves the session, `ui-chromium` runs the browser tests from that session, and `api` runs the request tests. `npm test` runs both, `npm run test:ui` and `npm run test:api` run one each, `npm run test:smoke` runs the two tagged `@smoke`.
+Three Playwright projects: `ui-setup` logs in once and saves the session, `ui-chromium` runs the browser tests from that session, and `api` runs the request tests. `npm test` runs the setup step and both suites; `npm run test:ui` and `npm run test:api` run one suite each; `npm run test:smoke` runs the three tests tagged `@smoke` (login, the full purchase, and the API health check).
 
 Reports land in `reports/html` (HTML) and `reports/junit.xml`. CI keeps a retry and uploads both.
 
